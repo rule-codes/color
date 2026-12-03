@@ -1,0 +1,11 @@
+# .github/metadata.yaml
+description: "One Color type converting between sRGB, linear sRGB, CIE XYZ, CIE LAB, CIE LCH and Oklab, with glue to ECMA-48 terminal colours and W3C CSS colour values."
+topics:
+  - color
+  - color-spaces
+  - lab
+  - oklab
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: compositions
