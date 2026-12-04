@@ -6,12 +6,12 @@
     import W3C_CSS
 
     @Suite struct `Calculated Hue Tests` {
-        private typealias SRGB = W3C_CSS_Values.Color.sRGB
+        private typealias SRGB = W3C.CSS.Color.sRGB
 
         @Test func `a colour whose hue is a calculation has no sRGB value`() {
-            let hue = Hue.number(.substitution(.init("hue")))
-            #expect(SRGB(W3C_CSS_Values.Color.hsl(hue, 50, 50)) == nil)
-            #expect(SRGB(W3C_CSS_Values.Color.hsl(.number(120), 100, 50)) != nil)
+            let hue = W3C.CSS.Hue.number(.substitution(.init("hue")))
+            #expect(SRGB(W3C.CSS.Color.hsl(hue, 50, 50)) == nil)
+            #expect(SRGB(W3C.CSS.Color.hsl(.number(120), 100, 50)) != nil)
         }
     }
 #endif

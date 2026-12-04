@@ -1,3 +1,5 @@
+public import W3C
+public import W3C_CSS_Shared
 #if W3cCss
     import Byte
     public import Color
@@ -6,7 +8,7 @@
 
     extension IEC.`61966`.`2`.`1`.SRGB {
 
-        public init?(_ color: W3C_CSS_Values::Color) {
+        public init?(_ color: W3C.CSS.Color) {
             switch color {
             case .rgb(let r, let g, let b):
                 self.init(
@@ -72,7 +74,7 @@
         /// The sRGB value of the hex digits, with or without a leading `#`.
         ///
         /// Nil unless the digits decode to three or four bytes: 3, 4, 6 or 8 hex digits.
-        public init?(_ hex: W3C_CSS_Values::HexColor) {
+        public init?(_ hex: W3C.CSS.HexColor) {
             guard let bytes = Self.bytes(hex), (3...4).contains(bytes.count) else {
                 return nil
             }
@@ -80,7 +82,7 @@
         }
 
         /// The bytes of the hex digits, with three and four digit hex expanded; nil if they don't decode.
-        private static func bytes(_ hex: W3C_CSS_Values::HexColor) -> [Byte]? {
+        private static func bytes(_ hex: W3C.CSS.HexColor) -> [Byte]? {
             let value =
                 hex.value.hasPrefix("#")
                 ? String(hex.value.dropFirst())
@@ -112,13 +114,13 @@
             )
         }
 
-        public init?(_ named: W3C_CSS_Values::NamedColor) {
+        public init?(_ named: W3C.CSS.NamedColor) {
             guard let srgb = named.sRGB else { return nil }
             self = srgb
         }
     }
 
-    extension W3C_CSS_Values::Color {
+    extension W3C.CSS.Color {
 
         public init(_ srgb: IEC.`61966`.`2`.`1`.SRGB) {
             self = .rgb(
@@ -155,7 +157,7 @@
         }
     }
 
-    extension W3C_CSS_Values::Color {
+    extension W3C.CSS.Color {
 
         public typealias sRGB = IEC.`61966`.`2`.`1`.SRGB
     }

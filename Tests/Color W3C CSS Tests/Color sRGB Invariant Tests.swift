@@ -15,7 +15,7 @@
                 var srgb = IEC.`61966`.`2`.`1`.SRGB(r: 0.5, g: 0.5, b: 0.5)
                 srgb.r = .nan
                 srgb.g = 2
-                #expect(W3C_CSS_Values.Color(srgb) == .rgb(0, 255, 128))
+                #expect(W3C.CSS.Color(srgb) == .rgb(0, 255, 128))
             }
         }
     }
@@ -25,7 +25,7 @@
         struct `sRGB from a CSS color` {
             @Test
             func `light-dark has no one sRGB value, because the scheme picks it`() {
-                #expect(IEC.`61966`.`2`.`1`.SRGB(W3C_CSS_Values.Color.lightDark(.rgb(0, 0, 0), .rgb(255, 255, 255))) == nil)
+                #expect(IEC.`61966`.`2`.`1`.SRGB(W3C.CSS.Color.lightDark(.rgb(0, 0, 0), .rgb(255, 255, 255))) == nil)
             }
         }
     }
