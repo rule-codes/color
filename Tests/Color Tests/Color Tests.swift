@@ -37,19 +37,19 @@ extension `Color Tests` {
         }
 
         @Test
-        func `withAlpha creates new instance`() {
+        func `with(alpha:) creates new instance`() {
             let original = Color.black
-            let modified = original.withAlpha(0.5)
+            let modified = original.with(alpha: 0.5)
 
             #expect(original.alpha == 1.0, "Original unchanged")
             #expect(modified.alpha == 0.5, "Modified has new alpha")
         }
 
         @Test
-        func `withAlpha clamps values`() {
+        func `with(alpha:) clamps values`() {
             let color = Color.black
-            #expect(color.withAlpha(-0.5).alpha == 0.0)
-            #expect(color.withAlpha(1.5).alpha == 1.0)
+            #expect(color.with(alpha: -0.5).alpha == 0.0)
+            #expect(color.with(alpha: 1.5).alpha == 1.0)
         }
 
         @Test
@@ -86,24 +86,24 @@ extension `Color Tests` {
         }
 
         @Test
-        func `Converting to another space drops alpha, and withAlpha gives it back`() {
-            let color = Color.white.withAlpha(0.5)
+        func `Converting to another space drops alpha, and with(alpha:) gives it back`() {
+            let color = Color.white.with(alpha: 0.5)
             let lab = color.converted(to: ISO.`11664`.LAB.self)
             #expect(lab.canonical().alpha == 1.0)
-            #expect(lab.canonical().withAlpha(color.alpha).alpha == 0.5)
+            #expect(lab.canonical().with(alpha: color.alpha).alpha == 0.5)
         }
 
         @Test
         func `split keeps the alpha beside the converted value`() {
-            let color = Color.white.withAlpha(0.5)
+            let color = Color.white.with(alpha: 0.5)
             let split = color.split(into: ISO.`11664`.LAB.self)
             #expect(split.alpha == 0.5)
-            #expect(split.value.canonical().withAlpha(split.alpha) == color.converted(to: ISO.`11664`.LAB.self).canonical().withAlpha(0.5))
+            #expect(split.value.canonical().with(alpha: split.alpha) == color.converted(to: ISO.`11664`.LAB.self).canonical().with(alpha: 0.5))
         }
 
         @Test
         func `Converting a color to Color keeps alpha`() {
-            let color = Color.black.withAlpha(0.25)
+            let color = Color.black.with(alpha: 0.25)
             #expect(color.converted(to: Color.self) == color)
         }
     }

@@ -18,7 +18,7 @@ extension `Nonfinite Component Tests` {
             #if Ecma48
                 _ = color.sgr
                 _ = color.sgr256
-                _ = color.sgrPalette
+                _ = color.sgr(for: .palette4)
             #endif
             #expect(color._debugRGBA.r.isFinite)
         }
@@ -30,7 +30,7 @@ extension `Nonfinite Component Tests` {
             #if Ecma48
                 _ = color.sgr
                 _ = color.sgr256
-                _ = color.sgrPalette
+                _ = color.sgr(for: .palette4)
             #endif
             #expect(color._debugRGBA.b.isFinite)
         }

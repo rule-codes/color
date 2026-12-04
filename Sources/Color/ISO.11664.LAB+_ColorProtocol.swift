@@ -17,12 +17,3 @@ extension ISO.`11664`.LAB: _ColorProtocol {
         )
     }
 }
-
-extension Color._XYZ {
-
-    static let d50White = Color._XYZ(x: 0.96422, y: 1.0, z: 0.82521, illuminant: .d50)
-
-    var tristimulus: ISO.`11664`.Tristimulus {
-        ISO.`11664`.Tristimulus(x: x, y: y, z: z)
-    }
-}

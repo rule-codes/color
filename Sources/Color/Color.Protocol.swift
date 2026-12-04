@@ -37,7 +37,7 @@ extension Color {
 
     /// This color in `targetType`'s space, with the alpha that space cannot hold returned beside it.
     ///
-    /// `value.canonical().withAlpha(alpha)` gives the color back.
+    /// `value.canonical().with(alpha: alpha)` gives the color back.
     public func split<Target: Color.`Protocol`>(
         into targetType: Target.Type
     ) -> (value: Target, alpha: Double) {

@@ -14,7 +14,8 @@
             )
         }
 
-        public func sgr(for capability: SGRCapability) -> ECMA.`48`.SGR.Color {
+        /// This colour as an SGR colour that a terminal with the given capability can show.
+        public func sgr(for capability: SGR.Capability) -> ECMA.`48`.SGR.Color {
             switch capability {
             case .trueColor:
                 return sgr
@@ -23,7 +24,7 @@
                 return sgr256
 
             case .palette4:
-                return sgrPalette
+                return _sgr16
             }
         }
 
@@ -48,7 +49,12 @@
             return .extended(index)
         }
 
+        @available(*, deprecated, message: "rewrite: sgr(for: .palette4)")
         public var sgrPalette: ECMA.`48`.SGR.Color {
+            _sgr16
+        }
+
+        private var _sgr16: ECMA.`48`.SGR.Color {
             let rgba = _debugRGBA
             let r = rgba.r
             let g = rgba.g
@@ -61,14 +67,8 @@
             return .palette(palette)
         }
 
-        public enum SGRCapability: Sendable {
-
-            case trueColor
-
-            case palette8
-
-            case palette4
-        }
+        @available(*, deprecated, renamed: "Color.SGR.Capability")
+        public typealias SGRCapability = SGR.Capability
     }
 
     extension Color {
@@ -197,10 +197,18 @@
             case (false, false, false): palette = .black
             }
 
-            if bright {
-                return ECMA.`48`.SGR.Color.Palette(rawValue: palette.rawValue + 8) ?? palette
+            guard bright else { return palette }
+            return switch palette {
+            case .black: .brightBlack
+            case .red: .brightRed
+            case .green: .brightGreen
+            case .yellow: .brightYellow
+            case .blue: .brightBlue
+            case .magenta: .brightMagenta
+            case .cyan: .brightCyan
+            case .white: .brightWhite
+            default: palette
             }
-            return palette
         }
     }
 #endif

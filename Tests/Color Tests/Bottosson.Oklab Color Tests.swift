@@ -8,7 +8,6 @@ extension `Bottosson.Oklab Color Tests` {
     @Suite
     struct Test {
         typealias Oklab = Bottosson.Oklab
-        typealias Oklch = Bottosson.Oklab.LCH
         typealias sRGB = IEC.`61966`.`2`.`1`.SRGB
 
         @Test
@@ -107,9 +106,9 @@ extension `Bottosson.Oklab Color Tests` {
 
         @Test
         func `Oklch round-trip`() {
-            let original = Oklch(l: 0.7, c: 0.15, h: 120)
+            let original = Bottosson.Oklab.LCH(l: 0.7, c: 0.15, h: 120)
             let color = original.canonical()
-            let roundTrip = Oklch(color)
+            let roundTrip = Bottosson.Oklab.LCH(color)
 
             #expect(abs(roundTrip.l - original.l) < 0.001)
             #expect(abs(roundTrip.c - original.c) < 0.001)
@@ -132,7 +131,7 @@ extension `Bottosson.Oklab Color Tests` {
         @Test
         func `sRGB -> Oklch -> sRGB round-trip`() {
             let original = sRGB(r: 0.5, g: 0.3, b: 0.8)
-            let oklch = original.converted(to: Oklch.self)
+            let oklch = original.converted(to: Bottosson.Oklab.LCH.self)
             let roundTrip = oklch.converted(to: sRGB.self)
 
             #expect(abs(roundTrip.r - original.r) < 0.01)
@@ -152,8 +151,8 @@ extension `Bottosson.Oklab Color Tests` {
 
         @Test
         func `Oklch converted(to:) convenience method`() {
-            let oklch = Oklch(l: 0.7, c: 0.15, h: 180)
-            let roundTrip = oklch.converted(to: Oklch.self)
+            let oklch = Bottosson.Oklab.LCH(l: 0.7, c: 0.15, h: 180)
+            let roundTrip = oklch.converted(to: Bottosson.Oklab.LCH.self)
 
             #expect(abs(roundTrip.l - oklch.l) < 0.001)
             #expect(abs(roundTrip.c - oklch.c) < 0.001)
