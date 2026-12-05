@@ -3,7 +3,7 @@ public import W3C_CSS_Shared
 #if W3cCss
     import Byte
     public import Color
-    import RFC_4648
+    import IETF_RFC_4648
     public import W3C_CSS_Values
 
     extension IEC.`61966`.`2`.`1`.SRGB {

@@ -56,7 +56,7 @@ let package = Package(
                 .target(name: "Color"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ]
         ),
         .testTarget(
