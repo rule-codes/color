@@ -1,3 +1,4 @@
+import ISO_11664
 import ISO_9899
 
 extension Color {
@@ -26,16 +27,6 @@ extension Color._XYZ {
     static let d65White = Color._XYZ(x: 0.95047, y: 1.0, z: 1.08883, illuminant: .d65)
 
     static let d65Black = Color._XYZ(x: 0, y: 0, z: 0, illuminant: .d65)
-}
-
-extension Color {
-
-    internal enum _Illuminant: Sendable, Hashable {
-
-        case d65
-
-        case d50
-    }
 }
 
 extension Color._XYZ {
@@ -126,4 +117,13 @@ extension Color._XYZ {
             (-0.9692660, 1.8760108, 0.0415560),
             (0.0556434, -0.2040259, 1.0572252)
         )
+}
+
+extension Color._XYZ {
+
+    static let d50White = Color._XYZ(x: 0.96422, y: 1.0, z: 0.82521, illuminant: .d50)
+
+    var tristimulus: ISO.`11664`.Tristimulus {
+        ISO.`11664`.Tristimulus(x: x, y: y, z: z)
+    }
 }

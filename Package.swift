@@ -54,6 +54,7 @@ let package = Package(
             name: "Color W3C CSS",
             dependencies: [
                 .target(name: "Color"),
+                .product(name: "W3C CSS Shared", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),

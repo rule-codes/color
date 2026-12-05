@@ -9,11 +9,11 @@ Two glue products sit behind traits. `Color ECMA 48`, behind `Ecma48`, turns a c
 - Every conversion goes through `Color`, which holds CIE XYZ and an alpha. `converted(to:)` is `canonical()` followed by the target's `init(_:)`.
 - LAB and LCH are relative to the D50 white point. sRGB, linear sRGB and Oklab are relative to D65. Converting between the two uses Bradford chromatic adaptation.
 - `Color` stores XYZ under D65: a color from LAB or LCH is adapted when it is made. Two `Color` values are equal when they hold the same D65 XYZ and the same alpha, compared exactly, so rounding in a conversion can still make them differ.
-- Alpha lives only on `Color`. A color made from any other space is opaque, and converting to another space drops the alpha. `Color.split(into:)` returns the alpha beside the converted value. `Color.withAlpha(_:)` clamps to 0 through 1.
+- Alpha lives only on `Color`. A color made from any other space is opaque, and converting to another space drops the alpha. `Color.split(into:)` returns the alpha beside the converted value. `Color.with(alpha:)` clamps to 0 through 1.
 - LAB is read against the D50 white X 0.96422, Y 1, Z 0.82521, by `` ISO.`11664`.LAB.init(_:white:) ``. Its clamping of lightness, and that of Oklab, are their own packages' laws.
 - Terminal colors (`Color ECMA 48`) clamp each sRGB channel to 0 through 1 first, so out of gamut and non-finite colors never trap. `Color.sgr` truncates each channel to 0 through 255.
 - `Color.sgr256` uses the 24 step gray ramp when the channels differ by less than 0.05, and the 6 by 6 by 6 cube otherwise.
-- `Color.sgrPalette` picks one of the 16 ANSI colors. It picks the bright variant when the luma, with weights 0.299, 0.587 and 0.114, is above 0.5.
+- `Color.sgr(for: .palette4)` picks one of the 16 ANSI colors. It picks the bright variant when the luma, with weights 0.299, 0.587 and 0.114, is above 0.5.
 - Creating a `Color` from an `ECMA.`48`.SGR.Color` uses the VGA values for the 16 palette colors, where `white` is 192 gray and `brightBlack` is 128 gray, and the xterm values for the cube and the gray ramp.
 - XYZ is `` ISO.`11664`.Tristimulus `` from rule-codes/iso-11664. As a color it is read relative to D65 with the white's Y at 1, the values `Color` holds, and a color from a D50 space was adapted to D65 by Bradford when the `Color` was made.
 - `Color`'s own conversions between XYZ and sRGB use the matrices derived from the sRGB primaries and the D65 white to seven decimals, under which sRGB white lands on the D65 white exactly and the pair are inverses to about 1e-7. IEC 61966-2-1 prints the same matrices to four decimals, inverses only to about 1e-4; `Color.Spectrum` and `Color.luminance(red:green:blue:)` use those printed ones, from rule-codes/iec-61966.
