@@ -22,6 +22,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-11664", branch: "main"),
         .package(url: "https://github.com/rule-codes/bottosson-oklab", branch: "main"),
@@ -58,6 +59,7 @@ let package = Package(
             name: "Color W3C CSS",
             dependencies: [
                 .target(name: "Color"),
+                .product(name: "W3C", package: "w3c"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
                 .product(name: "W3C CSS IEC 61966", package: "w3c-css"),
@@ -70,6 +72,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Color"),
                 .target(name: "Color ECMA 48"),
+                .product(name: "ISO 11664", package: "iso-11664"),
                 .product(name: "ISO 9899", package: "iso-9899"),
                 .product(name: "Cardinal", package: "cardinal"),
             ]
