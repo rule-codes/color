@@ -74,7 +74,7 @@ extension `Color.Spectrum Tests`.Test.Unit {
 
     @Test
     func `every count from 2 to 32 gives the reference's weights, rounded to Float`() {
-        (2...32).forEach { count in
+        for count in (2...32) {
             let spectrum = Color.Spectrum(sampling: 400...700, count: Cardinal(UInt(count)), observer: .analytic)
             let expected = `Color.Spectrum Tests`.Test.reference(count: count)
             #expect(spectrum.weights.count == count)
