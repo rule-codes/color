@@ -4,6 +4,7 @@
     import Color
     import Color_W3C_CSS
     import W3C_CSS
+    import W3C_CSS_Values
 
     enum `Calculated Hue Tests` {}
 

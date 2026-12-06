@@ -27,7 +27,11 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/bottosson-oklab", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ecma-48", branch: "main"),
-        .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/w3c-css",
+            branch: "main",
+            traits: [.trait(name: "IEC61966", condition: .when(traits: ["W3cCss"]))]
+        ),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
     ],
@@ -54,8 +58,9 @@ let package = Package(
             name: "Color W3C CSS",
             dependencies: [
                 .target(name: "Color"),
-                .product(name: "W3C CSS Shared", package: "w3c-css"),
+                .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
+                .product(name: "W3C CSS IEC 61966", package: "w3c-css"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ]
@@ -75,6 +80,7 @@ let package = Package(
                 .target(name: "Color"),
                 .target(name: "Color W3C CSS"),
                 .product(name: "W3C CSS", package: "w3c-css"),
+                .product(name: "W3C CSS Values", package: "w3c-css"),
             ]
         ),
     ],

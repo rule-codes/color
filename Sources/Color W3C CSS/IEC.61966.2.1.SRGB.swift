@@ -3,7 +3,8 @@
     public import Color
     import IETF_RFC_4648
     public import W3C
-    public import W3C_CSS_Shared
+    public import W3C_CSS
+    import W3C_CSS_IEC_61966
     public import W3C_CSS_Values
 
     extension IEC.`61966`.`2`.`1`.SRGB {
