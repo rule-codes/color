@@ -17,7 +17,6 @@ extension `Bottosson.Oklab Linear Color Tests`.Test.Unit {
         (0.2, 0.5, 0.8), (0.9, 0.1, 0.4), (0.018, 0.018, 0.018),
     ]
 
-    /// A colour's linear sRGB components as `Color` works them out, unclamped.
     static func linear(_ color: Color) -> (Double, Double, Double) {
         let m = Color._XYZ.xyzToSRGB
         let xyz = color._xyz

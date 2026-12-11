@@ -14,7 +14,6 @@
             )
         }
 
-        /// This colour as an SGR colour that a terminal with the given capability can show.
         public func sgr(for capability: SGR.Capability) -> ECMA.`48`.SGR.Color {
             switch capability {
             case .trueColor:

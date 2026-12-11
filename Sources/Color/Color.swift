@@ -1,11 +1,7 @@
 public import IEC_61966
 import ISO_9899
 
-/// A color, stored as CIE XYZ under the D65 white point with an alpha.
-///
-/// A color reached from a D50 space such as LAB is adapted to D65 when it is made, so equality
-/// compares colors under one white point.
-public struct Color: Sendable, Hashable {
+@frozen public struct Color: Sendable, Hashable {
 
     internal var _xyz: _XYZ
 
@@ -21,7 +17,6 @@ extension Color {
 
     public var alpha: Double { _alpha }
 
-    /// This colour with its alpha replaced; the alpha is clamped to 0...1.
     public func with(alpha: Double) -> Color {
         Color(_xyz: _xyz, _alpha: alpha)
     }
@@ -81,9 +76,6 @@ extension Double {
 
 extension Color {
 
-    /// The relative luminance of a linear sRGB colour, in any binary floating-point precision: its CIE Y, the
-    /// middle row of IEC 61966-2-1's matrix from linear sRGB to XYZ, 0.2126 red + 0.7152 green + 0.0722 blue,
-    /// each weight rounded to `Value`. Components are taken as they are, unclamped.
     @inlinable
     public static func luminance<Value: BinaryFloatingPoint>(red: Value, green: Value, blue: Value) -> Value {
         let weights = IEC.`61966`.`2`.`1`.SRGB.Matrix.reverse[1]
@@ -93,7 +85,6 @@ extension Color {
 
 extension Color {
 
-    /// A colour from unclamped linear sRGB components, taken to XYZ under D65.
     init(linearRed red: Double, green: Double, blue: Double) {
         let m = _XYZ.sRGBToXYZ
         self.init(
@@ -107,7 +98,6 @@ extension Color {
         )
     }
 
-    /// This colour's linear sRGB components, unclamped.
     var _linear: (red: Double, green: Double, blue: Double) {
         let xyz = _xyz.adapted(to: .d65)
         let m = _XYZ.xyzToSRGB

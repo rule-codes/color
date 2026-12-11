@@ -1,6 +1,6 @@
 extension Color {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case outOfGamut
 

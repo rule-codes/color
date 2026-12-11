@@ -72,9 +72,6 @@
             }
         }
 
-        /// The sRGB value of the hex digits, with or without a leading `#`.
-        ///
-        /// Nil unless the digits decode to three or four bytes: 3, 4, 6 or 8 hex digits.
         public init?(_ hex: W3C.CSS.HexColor) {
             guard let bytes = Self.bytes(hex), (3...4).contains(bytes.count) else {
                 return nil
@@ -82,7 +79,6 @@
             self.init(bytes)
         }
 
-        /// The bytes of the hex digits, with three and four digit hex expanded; nil if they don't decode.
         private static func bytes(_ hex: W3C.CSS.HexColor) -> [Byte]? {
             let value =
                 hex.value.hasPrefix("#")

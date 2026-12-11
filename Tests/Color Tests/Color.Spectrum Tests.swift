@@ -14,9 +14,6 @@ extension `Color.Spectrum Tests` {
 }
 
 extension `Color.Spectrum Tests`.Test {
-    /// The spectral weights as a dispersive-glass renderer worked them out before this type existed, copied
-    /// here as the reference: the same fit, the printed sRGB forward matrix, midpoints of 400 to 700 nm, each
-    /// colour's weights divided by their sum and rounded to `Float`.
     static func reference(count: Int) -> [(red: Float, green: Float, blue: Float)] {
         func response(_ wavelength: Double) -> (red: Double, green: Double, blue: Double) {
             func lobe(_ mean: Double, _ below: Double, _ above: Double) -> Double {
@@ -109,7 +106,6 @@ extension `Color.Spectrum Tests`.Test.Unit {
 
     @Test
     func `a colour with no response anywhere in the range gets weight 0`() {
-        // Between 560 and 570 nm the fit's blue response is held at 0 throughout.
         let spectrum = Color.Spectrum(sampling: 560...570, count: 4, observer: .analytic)
         #expect(spectrum.weights.allSatisfy { $0.blue == 0 })
         #expect(abs(spectrum.weights.reduce(0) { $0 + $1.green } - 1) < 1e-12)

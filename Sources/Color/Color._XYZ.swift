@@ -3,7 +3,7 @@ import ISO_9899
 
 extension Color {
 
-    internal struct _XYZ: Sendable, Hashable {
+    @usableFromInline internal struct _XYZ: Sendable, Hashable {
 
         var x: Double
 

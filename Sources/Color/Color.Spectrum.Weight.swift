@@ -1,6 +1,5 @@
 extension Color.Spectrum {
-    /// A wavelength's share of linear red, green and blue.
-    public struct Weight: Sendable, Hashable {
+    @frozen public struct Weight: Sendable, Hashable {
         public var red: Double
         public var green: Double
         public var blue: Double
