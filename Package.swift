@@ -33,8 +33,6 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "IEC61966", condition: .when(traits: ["W3cCss"]))]
         ),
-        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
     ],
     targets: [
         .target(
@@ -63,8 +61,6 @@ let package = Package(
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
                 .product(name: "W3C CSS IEC 61966", package: "w3c-css"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ]
         ),
         .testTarget(

@@ -1,7 +1,5 @@
 #if W3cCss
-    import Byte
     public import Color
-    import IETF_RFC_4648
     public import W3C
     public import W3C_CSS
     import W3C_CSS_IEC_61966
@@ -73,42 +71,46 @@
         }
 
         public init?(_ hex: W3C.CSS.HexColor) {
-            guard let bytes = Self.bytes(hex), (3...4).contains(bytes.count) else {
-                return nil
+            var digits = hex.value.utf8[...]
+            if digits.first == UInt8(ascii: "#") {
+                digits = digits.dropFirst()
             }
-            self.init(bytes)
+            let width: Int
+            switch digits.count {
+            case 3, 4: width = 1
+            case 6, 8: width = 2
+            default: return nil
+            }
+            var channels: (Double, Double, Double) = (0, 0, 0)
+            var channel = 0
+            var index = digits.startIndex
+            while index != digits.endIndex {
+                guard let high = Self.nibble(digits[index]) else { return nil }
+                var value = high * 16 + high
+                if width == 2 {
+                    index = digits.index(after: index)
+                    guard let low = Self.nibble(digits[index]) else { return nil }
+                    value = high * 16 + low
+                }
+                switch channel {
+                case 0: channels.0 = Double(value) / 255.0
+                case 1: channels.1 = Double(value) / 255.0
+                case 2: channels.2 = Double(value) / 255.0
+                default: break
+                }
+                channel += 1
+                index = digits.index(after: index)
+            }
+            self.init(r: channels.0, g: channels.1, b: channels.2)
         }
 
-        private static func bytes(_ hex: W3C.CSS.HexColor) -> [Byte]? {
-            let value =
-                hex.value.hasPrefix("#")
-                ? String(hex.value.dropFirst())
-                : hex.value
-
-            let expanded: String
-            switch value.count {
-            case 3:
-                let chars = Array(value)
-                expanded = "\(chars[0])\(chars[0])\(chars[1])\(chars[1])\(chars[2])\(chars[2])"
-
-            case 4:
-                let chars = Array(value)
-                expanded =
-                    "\(chars[0])\(chars[0])\(chars[1])\(chars[1])\(chars[2])\(chars[2])\(chars[3])\(chars[3])"
-
-            default:
-                expanded = value
+        private static func nibble(_ byte: UInt8) -> UInt8? {
+            switch byte {
+            case UInt8(ascii: "0")...UInt8(ascii: "9"): byte - UInt8(ascii: "0")
+            case UInt8(ascii: "a")...UInt8(ascii: "f"): byte - UInt8(ascii: "a") + 10
+            case UInt8(ascii: "A")...UInt8(ascii: "F"): byte - UInt8(ascii: "A") + 10
+            default: nil
             }
-
-            return [Byte](hexEncoded: expanded)
-        }
-
-        private init(_ bytes: [Byte]) {
-            self.init(
-                r: Double(bytes[0].underlying) / 255.0,
-                g: Double(bytes[1].underlying) / 255.0,
-                b: Double(bytes[2].underlying) / 255.0
-            )
         }
 
         public init?(_ named: W3C.CSS.NamedColor) {

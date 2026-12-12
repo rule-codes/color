@@ -18,14 +18,20 @@ extension Color.Spectrum {
         let low = range.lowerBound
         let width = range.upperBound - low
         let wavelengths = (0..<count).map { low + width * (Double($0) + 0.5) / Double(count) }
-        let raw = wavelengths.map { Self.response(at: $0, observer: observer) }
-        let total = raw.reduce((0.0, 0.0, 0.0)) { ($0.0 + $1.red, $0.1 + $1.green, $0.2 + $1.blue) }
-        let weights = raw.map {
-            Weight(
-                red: total.0 > 0 ? $0.red / total.0 : 0,
-                green: total.1 > 0 ? $0.green / total.1 : 0,
-                blue: total.2 > 0 ? $0.blue / total.2 : 0
-            )
+        var weights = wavelengths.map { wavelength in
+            let response = Self.response(at: wavelength, observer: observer)
+            return Weight(red: response.red, green: response.green, blue: response.blue)
+        }
+        var total = Weight(red: 0, green: 0, blue: 0)
+        for weight in weights {
+            total.red += weight.red
+            total.green += weight.green
+            total.blue += weight.blue
+        }
+        for index in weights.indices {
+            weights[index].red = total.red > 0 ? weights[index].red / total.red : 0
+            weights[index].green = total.green > 0 ? weights[index].green / total.green : 0
+            weights[index].blue = total.blue > 0 ? weights[index].blue / total.blue : 0
         }
         self.init(wavelengths: wavelengths, weights: weights)
     }
