@@ -20,11 +20,6 @@ extension Color {
     public func with(alpha: Double) -> Color {
         Color(_xyz: _xyz, _alpha: alpha)
     }
-
-    @available(*, deprecated, renamed: "with(alpha:)")
-    public func withAlpha(_ alpha: Double) -> Color {
-        with(alpha: alpha)
-    }
 }
 
 extension Color {

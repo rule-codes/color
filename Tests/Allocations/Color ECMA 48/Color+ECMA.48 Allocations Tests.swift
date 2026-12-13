@@ -30,13 +30,6 @@
         }
 
         @Test
-        func `Color.sgrPalette makes no allocation`() {
-            Self.record("Color.sgrPalette", expected: 0) {
-                Benchmark.consume(Self.colorOrange.sgrPalette)
-            }
-        }
-
-        @Test
         func `Color.init(_:) from an SGR colour makes no allocation`() {
             Self.record("Color.init(_:)", expected: 0) {
                 Benchmark.consume(Color(ECMA.`48`.SGR.Color.extended(208)))

@@ -48,11 +48,6 @@
             return .extended(index)
         }
 
-        @available(*, deprecated, message: "rewrite: sgr(for: .palette4)")
-        public var sgrPalette: ECMA.`48`.SGR.Color {
-            _sgr16
-        }
-
         private var _sgr16: ECMA.`48`.SGR.Color {
             let rgba = _debugRGBA
             let r = rgba.r
@@ -65,9 +60,6 @@
             let palette = closestPaletteColor(r: r, g: g, b: b, bright: bright)
             return .palette(palette)
         }
-
-        @available(*, deprecated, renamed: "Color.SGR.Capability")
-        public typealias SGRCapability = SGR.Capability
     }
 
     extension Color {
