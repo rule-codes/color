@@ -1,4 +1,6 @@
+public import IEC
 public import IEC_61966
+public import IEC_61966_2_1
 import ISO_9899
 
 @frozen public struct Color: Sendable, Hashable {

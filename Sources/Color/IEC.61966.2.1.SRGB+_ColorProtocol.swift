@@ -1,4 +1,6 @@
+public import IEC
 public import IEC_61966
+public import IEC_61966_2_1
 
 extension IEC.`61966`.`2`.`1`.SRGB: _ColorProtocol {
 
