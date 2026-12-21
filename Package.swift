@@ -52,18 +52,18 @@ let package = Package(
             name: "Color ECMA 48",
             dependencies: [
                 .target(name: "Color"),
-                .product(name: "ECMA 48", package: "ecma-48"),
-                .product(name: "ISO 9899", package: "iso-9899"),
+                .product(name: "ECMA 48", package: "ecma-48", condition: .when(traits: ["Ecma48"])),
+                .product(name: "ISO 9899", package: "iso-9899", condition: .when(traits: ["Ecma48"])),
             ]
         ),
         .target(
             name: "Color W3C CSS",
             dependencies: [
                 .target(name: "Color"),
-                .product(name: "W3C", package: "w3c"),
-                .product(name: "W3C CSS", package: "w3c-css"),
-                .product(name: "W3C CSS Values", package: "w3c-css"),
-                .product(name: "W3C CSS IEC 61966", package: "w3c-css"),
+                .product(name: "W3C", package: "w3c", condition: .when(traits: ["W3cCss"])),
+                .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["W3cCss"])),
+                .product(name: "W3C CSS Values", package: "w3c-css", condition: .when(traits: ["W3cCss"])),
+                .product(name: "W3C CSS IEC 61966", package: "w3c-css", condition: .when(traits: ["W3cCss"])),
             ]
         ),
         .testTarget(
