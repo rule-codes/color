@@ -33,7 +33,11 @@
 
             case .hwb(let h, let w, let b):
                 guard let degrees = h.normalizedDegrees() else { return nil }
-                self.init(hue: degrees, whiteness: w / 100.0, blackness: b / 100.0)
+                self.init(
+                    hue: IEC.`61966`.`2`.`1`.Hue(normalizing: degrees),
+                    whiteness: IEC.`61966`.`2`.`1`.Whiteness(clamping: w / 100.0),
+                    blackness: IEC.`61966`.`2`.`1`.Blackness(clamping: b / 100.0)
+                )
 
             case .hex(let hex):
                 self.init(hex)
