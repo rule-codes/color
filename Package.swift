@@ -81,8 +81,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Color"),
                 .target(name: "Color W3C CSS"),
-                .product(name: "W3C CSS", package: "w3c-css"),
-                .product(name: "W3C CSS Values", package: "w3c-css"),
+                .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["W3cCss"])),
+                .product(name: "W3C CSS Values", package: "w3c-css", condition: .when(traits: ["W3cCss"])),
             ]
         ),
     ],
