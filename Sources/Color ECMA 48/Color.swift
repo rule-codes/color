@@ -1,16 +1,15 @@
 #if Ecma48
     public import Color
     public import ECMA_48
-    import ISO_9899
 
     extension Color {
 
         public var sgr: ECMA.`48`.SGR.Color {
             let rgba = _debugRGBA
             return .rgb(
-                r: UInt8(clamping: Int(rgba.r * 255)),
-                g: UInt8(clamping: Int(rgba.g * 255)),
-                b: UInt8(clamping: Int(rgba.b * 255))
+                r: UInt8(clamping: Int((rgba.r * 255).rounded())),
+                g: UInt8(clamping: Int((rgba.g * 255).rounded())),
+                b: UInt8(clamping: Int((rgba.b * 255).rounded()))
             )
         }
 
@@ -81,30 +80,11 @@
     extension Color {
 
         private static func _fromRGB(r: UInt8, g: UInt8, b: UInt8) -> Color {
-            let rd = Double(r) / 255.0
-            let gd = Double(g) / 255.0
-            let bd = Double(b) / 255.0
-
-            func linearize(_ v: Double) -> Double {
-                guard v <= 0.04045 else {
-                    return ISO.`9899`.Math.pow((v + 0.055) / 1.055, 2.4)
-                }
-                return v / 12.92
-            }
-
-            let lr = linearize(rd)
-            let lg = linearize(gd)
-            let lb = linearize(bd)
-
-            return IEC.`61966`.`2`.`1`.LinearSRGB(r: lr, g: lg, b: lb).canonical()
+            IEC.`61966`.`2`.`1`.SRGB(r255: r, g255: g, b255: b).canonical()
         }
 
         private static func _from256(_ index: UInt8) -> Color {
-            if index < 16 {
-
-                guard let palette = ECMA.`48`.SGR.Color.Palette(rawValue: Int(index)) else {
-                    preconditionFailure("Indices below 16 always map to a palette color")
-                }
+            if let palette = ECMA.`48`.SGR.Color.Palette(rawValue: Int(index)) {
                 return _fromPalette(palette)
             } else if index < 232 {
 

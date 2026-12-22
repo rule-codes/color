@@ -1,5 +1,5 @@
 extension Color.Spectrum {
-    @frozen public struct Weight: Sendable, Hashable {
+    @frozen public struct Weight: Hashable {
         public var red: Double
         public var green: Double
         public var blue: Double

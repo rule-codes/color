@@ -1,6 +1,6 @@
 extension Color {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case outOfGamut
 
@@ -24,3 +24,5 @@ extension Color.Error: CustomStringConvertible {
         }
     }
 }
+
+extension Color.Error: Swift.Hashable {}

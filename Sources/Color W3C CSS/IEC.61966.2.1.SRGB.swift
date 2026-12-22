@@ -71,7 +71,7 @@
         }
 
         public init?(_ hex: W3C.CSS.HexColor) {
-            var digits = hex.value.utf8[...]
+            var digits = Substring(hex.value).utf8
             if digits.first == UInt8(ascii: "#") {
                 digits = digits.dropFirst()
             }

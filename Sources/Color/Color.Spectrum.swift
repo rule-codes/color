@@ -5,7 +5,7 @@ import IEC_61966_2_1
 public import ISO_11664
 
 extension Color {
-    @frozen public struct Spectrum: Sendable, Hashable {
+    @frozen public struct Spectrum: Hashable {
         public let wavelengths: [Double]
 
         public let weights: [Weight]

@@ -61,6 +61,30 @@
             }
 
             @Test
+            func `a named color has the value CSS gives it`() {
+                let purple = SRGB(W3C.CSS.Color.named(.rebeccapurple))
+                #expect(purple == SRGB(r255: 102, g255: 51, b255: 153))
+            }
+
+            @Test
+            func `typed parts make the hsl and hwb of the same degrees and percentages`() throws {
+                let hsl = W3C.CSS.Color.hsl(
+                    hue: try IEC.`61966`.`2`.`1`.Hue(120),
+                    saturation: try IEC.`61966`.`2`.`1`.Saturation(1),
+                    lightness: try IEC.`61966`.`2`.`1`.Lightness(0.25)
+                )
+                #expect(hsl == .hsl(.number(120), 100, 25))
+                #expect(try #require(SRGB(hsl)).g255 == 128)
+                let hwb = W3C.CSS.Color.hwb(
+                    hue: try IEC.`61966`.`2`.`1`.Hue(240),
+                    whiteness: try IEC.`61966`.`2`.`1`.Whiteness(0.5),
+                    blackness: try IEC.`61966`.`2`.`1`.Blackness(0.25)
+                )
+                #expect(hwb == .hwb(.number(240), 50, 25))
+                #expect(try #require(SRGB(hwb)).b255 == 191)
+            }
+
+            @Test
             func `rgba drops only the alpha channel`() {
                 let opaque = SRGB(W3C.CSS.Color.rgb(10, 20, 30))
                 let translucent = SRGB(W3C.CSS.Color.rgba(10, 20, 30, 0.5))

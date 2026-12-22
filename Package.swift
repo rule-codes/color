@@ -53,7 +53,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Color"),
                 .product(name: "ECMA 48", package: "ecma-48", condition: .when(traits: ["Ecma48"])),
-                .product(name: "ISO 9899", package: "iso-9899", condition: .when(traits: ["Ecma48"])),
             ]
         ),
         .target(
@@ -71,6 +70,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Color"),
                 .target(name: "Color ECMA 48"),
+                .product(name: "ECMA 48", package: "ecma-48", condition: .when(traits: ["Ecma48"])),
                 .product(name: "ISO 11664", package: "iso-11664"),
                 .product(name: "ISO 9899", package: "iso-9899"),
                 .product(name: "Cardinal", package: "cardinal"),
