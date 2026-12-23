@@ -3,7 +3,7 @@
 
     extension Color.SGR {
 
-        @frozen public enum Capability: Sendable {
+        @frozen public enum Capability {
 
             case trueColor
 
