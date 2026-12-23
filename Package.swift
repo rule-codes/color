@@ -23,6 +23,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/iec", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-11664", branch: "main"),
@@ -42,7 +43,7 @@ let package = Package(
             dependencies: [
                 .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966", package: "iec-61966"),
-                .product(name: "IEC 61966 2-1", package: "iec-61966"),
+                .product(name: "IEC 61966-2-1", package: "iec-61966-2-1"),
                 .product(name: "ISO 9899", package: "iso-9899"),
                 .product(name: "ISO 11664", package: "iso-11664"),
                 .product(name: "Bottosson Oklab", package: "bottosson-oklab"),
