@@ -1,7 +1,9 @@
+import Bottosson_Oklab
 public import IEC
 public import IEC_61966
 public import IEC_61966_2_1
 import ISO_9899
+import Standard_Library_Extensions
 
 @frozen public struct Color: Sendable, Hashable {
 
@@ -139,5 +141,59 @@ extension Color {
         let linear = IEC.`61966`.`2`.`1`.LinearSRGB(r: lr, g: lg, b: lb)
 
         return linear.encoded
+    }
+}
+
+extension Color {
+
+    public func interpolated(to other: Color, at share: Double, in space: Space) -> Color {
+        let share = share.clamped(to: 0...1)
+        if share == 0 { return self }
+        if share == 1 { return other }
+
+        let alpha = _alpha.interpolated(to: other._alpha, at: share)
+        guard alpha > 0 else { return .clear }
+
+        let start = space.coordinates(of: self)
+        let end = space.coordinates(of: other)
+        var place = start.interpolated(to: end, at: share * other._alpha / alpha)
+        place.hue = space.hue(from: start.hue, to: end.hue, at: share)
+        return space.color(at: place).with(alpha: alpha)
+    }
+}
+
+extension Color {
+
+    public func lighter(by share: Double, in gamut: Gamut = .sRGB) -> Color {
+        lightness(to: 1, at: share, in: gamut)
+    }
+
+    public func darker(by share: Double, in gamut: Gamut = .sRGB) -> Color {
+        lightness(to: 0, at: share, in: gamut)
+    }
+
+    public func mapped(into gamut: Gamut) -> Color {
+        guard !gamut.contains(self) else { return self }
+        var place = Bottosson.Oklab.LCH(self)
+        var inside = 0.0
+        var outside = place.c
+        for _ in 0..<40 {
+            place.c = inside.interpolated(to: outside, at: 0.5)
+            if gamut.contains(place.canonical()) {
+                inside = place.c
+            } else {
+                outside = place.c
+            }
+        }
+        place.c = inside
+        return gamut.clipped(place.canonical()).with(alpha: _alpha)
+    }
+
+    private func lightness(to end: Double, at share: Double, in gamut: Gamut) -> Color {
+        let share = share.clamped(to: 0...1)
+        guard share > 0 else { return mapped(into: gamut) }
+        var place = Bottosson.Oklab.LCH(self)
+        place.l = place.l.interpolated(to: end, at: share)
+        return place.canonical().with(alpha: _alpha).mapped(into: gamut)
     }
 }

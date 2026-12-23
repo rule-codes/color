@@ -28,6 +28,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-11664", branch: "main"),
         .package(url: "https://github.com/rule-codes/bottosson-oklab", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/ecma-48", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/w3c-css",
@@ -46,6 +47,7 @@ let package = Package(
                 .product(name: "ISO 11664", package: "iso-11664"),
                 .product(name: "Bottosson Oklab", package: "bottosson-oklab"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ]
         ),
         .target(
