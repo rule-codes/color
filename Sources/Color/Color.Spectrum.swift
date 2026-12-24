@@ -2,7 +2,7 @@ public import Cardinal
 import IEC
 import IEC_61966
 import IEC_61966_2_1
-public import ISO_11664
+public import ISO_11664_1
 
 extension Color {
     @frozen public struct Spectrum: Hashable {
@@ -13,7 +13,7 @@ extension Color {
 }
 
 extension Color.Spectrum {
-    public init(sampling range: ClosedRange<Double>, count: Cardinal, observer: ISO.`11664`.Observer) {
+    public init(sampling range: ClosedRange<Double>, count: Cardinal, observer: ISO.`11664`.`1`.Observer) {
         guard let count = Int(exactly: count), count > 0 else {
             self.init(wavelengths: [], weights: [])
             return
@@ -41,7 +41,7 @@ extension Color.Spectrum {
 
     public static func response(
         at nanometres: Double,
-        observer: ISO.`11664`.Observer
+        observer: ISO.`11664`.`1`.Observer
     ) -> (red: Double, green: Double, blue: Double) {
         let xyz = observer.matching(at: nanometres)
         let m = IEC.`61966`.`2`.`1`.SRGB.Matrix.forward

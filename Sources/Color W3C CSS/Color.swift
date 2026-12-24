@@ -9,10 +9,10 @@
         public init?(_ color: W3C.CSS.Color) {
             switch color {
             case .lab(let l, let a, let b):
-                self = ISO.`11664`.LAB(l: l, a: a, b: b).canonical()
+                self = ISO.`11664`.`4`.LAB(l: l, a: a, b: b).canonical()
 
             case .lch(let l, let c, let h):
-                self = ISO.`11664`.LCH(l: l, c: c, h: h).canonical()
+                self = ISO.`11664`.`4`.LCH(l: l, c: c, h: h).canonical()
 
             case .oklab(let l, let a, let b):
                 self = Bottosson.Oklab(l: l, a: a, b: b).canonical()

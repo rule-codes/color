@@ -101,7 +101,7 @@ struct `Color.Space Tests` {
         for (space, hue) in [
             (Color.Space.oklch(), { LCH($0).h }),
             (.oklch(.longer), { LCH($0).h }),
-            (.lch(), { ISO.`11664`.LCH($0).h }),
+            (.lch(), { ISO.`11664`.`4`.LCH($0).h }),
             (.hsl(.increasing), { SRGB($0).hslValues.h }),
             (.hwb(), { SRGB($0).hslValues.h }),
         ] as [(Color.Space, (Color) -> Double)] {

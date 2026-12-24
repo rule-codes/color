@@ -13,7 +13,7 @@ extension `Nonfinite Component Tests` {
     struct `Nonfinite components` {
         @Test(arguments: [Double.nan, .infinity, -.infinity])
         func `a LAB color with a nonfinite axis converts to terminal colors without trapping`(_ value: Double) {
-            let color = ISO.`11664`.LAB(l: 50, a: value, b: 0).canonical()
+            let color = ISO.`11664`.`4`.LAB(l: 50, a: value, b: 0).canonical()
 
             #if Ecma48
                 _ = color.sgr

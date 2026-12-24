@@ -30,7 +30,7 @@
         @Test
         func `peru and palegoldenrod mix in lch as CSS Color 5 shows`() throws {
             let mix = try #require(Color(.mix(in: .polar(.lch), .named(.peru), 40, with: .named(.palegoldenrod))))
-            let lch = ISO.`11664`.LCH(mix)
+            let lch = ISO.`11664`.`4`.LCH(mix)
             #expect(abs(lch.l - 79.7256) < 0.05)
             #expect(abs(lch.c - 40.448) < 0.05)
             #expect(abs(lch.h - 84.771) < 0.05)

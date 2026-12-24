@@ -1,6 +1,6 @@
-public import ISO_11664
+public import ISO_11664_3
 
-extension ISO.`11664`.Tristimulus: _ColorProtocol {
+extension ISO.`11664`.`3`.Tristimulus: _ColorProtocol {
 
     public func canonical() -> Color {
         Color(_xyz: Color._XYZ(x: x, y: y, z: z, illuminant: .d65), _alpha: 1.0)

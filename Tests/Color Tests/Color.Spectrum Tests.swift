@@ -1,5 +1,5 @@
 import Cardinal
-import ISO_11664
+import ISO_11664_1
 import ISO_9899
 import Testing
 
@@ -119,7 +119,7 @@ extension `Color.Spectrum Tests`.Test.Unit {
 
     @Test
     func `the response is the forward matrix applied to the observer, held at 0`() {
-        let xyz = ISO.`11664`.Observer.analytic.matching(at: 520)
+        let xyz = ISO.`11664`.`1`.Observer.analytic.matching(at: 520)
         let m = IEC.`61966`.`2`.`1`.SRGB.Matrix.forward
         let response = Color.Spectrum.response(at: 520, observer: .analytic)
         #expect(response.green == m[1][0] * xyz.x + m[1][1] * xyz.y + m[1][2] * xyz.z)

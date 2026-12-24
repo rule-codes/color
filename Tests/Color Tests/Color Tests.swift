@@ -72,7 +72,7 @@ extension `Color Tests` {
 
         @Test
         func `A color from LAB is stored under the D65 white point`() {
-            let color = ISO.`11664`.LAB(l: 50, a: 20, b: -30).canonical()
+            let color = ISO.`11664`.`4`.LAB(l: 50, a: 20, b: -30).canonical()
             #expect(color._xyz.illuminant == .d65)
         }
 
@@ -88,7 +88,7 @@ extension `Color Tests` {
         @Test
         func `Converting to another space drops alpha, and with(alpha:) gives it back`() {
             let color = Color.white.with(alpha: 0.5)
-            let lab = color.converted(to: ISO.`11664`.LAB.self)
+            let lab = color.converted(to: ISO.`11664`.`4`.LAB.self)
             #expect(lab.canonical().alpha == 1.0)
             #expect(lab.canonical().with(alpha: color.alpha).alpha == 0.5)
         }
@@ -96,9 +96,9 @@ extension `Color Tests` {
         @Test
         func `split keeps the alpha beside the converted value`() {
             let color = Color.white.with(alpha: 0.5)
-            let split = color.split(into: ISO.`11664`.LAB.self)
+            let split = color.split(into: ISO.`11664`.`4`.LAB.self)
             #expect(split.alpha == 0.5)
-            #expect(split.value.canonical().with(alpha: split.alpha) == color.converted(to: ISO.`11664`.LAB.self).canonical().with(alpha: 0.5))
+            #expect(split.value.canonical().with(alpha: split.alpha) == color.converted(to: ISO.`11664`.`4`.LAB.self).canonical().with(alpha: 0.5))
         }
 
         @Test

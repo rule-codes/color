@@ -1,4 +1,4 @@
-import ISO_11664
+import ISO_11664_3
 import ISO_9899
 
 extension Color {
@@ -123,7 +123,7 @@ extension Color._XYZ {
 
     static let d50White = Color._XYZ(x: 0.96422, y: 1.0, z: 0.82521, illuminant: .d50)
 
-    var tristimulus: ISO.`11664`.Tristimulus {
-        ISO.`11664`.Tristimulus(x: x, y: y, z: z)
+    var tristimulus: ISO.`11664`.`3`.Tristimulus {
+        ISO.`11664`.`3`.Tristimulus(x: x, y: y, z: z)
     }
 }

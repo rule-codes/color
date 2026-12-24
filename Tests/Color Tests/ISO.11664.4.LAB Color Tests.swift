@@ -2,13 +2,13 @@ import Testing
 
 @testable import Color
 
-enum `ISO.11664.LAB Color Tests` {}
+enum `ISO.11664.4.LAB Color Tests` {}
 
-extension `ISO.11664.LAB Color Tests` {
+extension `ISO.11664.4.LAB Color Tests` {
     @Suite
     struct Test {
-        typealias LAB = ISO.`11664`.LAB
-        typealias LCH = ISO.`11664`.LCH
+        typealias LAB = ISO.`11664`.`4`.LAB
+        typealias LCH = ISO.`11664`.`4`.LCH
         typealias sRGB = IEC.`61966`.`2`.`1`.SRGB
 
         @Test

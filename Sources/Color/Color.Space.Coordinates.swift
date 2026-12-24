@@ -2,7 +2,7 @@ import Bottosson_Oklab
 import IEC
 import IEC_61966
 import IEC_61966_2_1
-import ISO_11664
+import ISO_11664_4
 import Standard_Library_Extensions
 
 extension Color.Space {
@@ -55,7 +55,7 @@ extension Color.Space {
             return Coordinates(first: linear.red, second: linear.green, third: linear.blue)
 
         case .lab:
-            let lab = ISO.`11664`.LAB(color)
+            let lab = ISO.`11664`.`4`.LAB(color)
             return Coordinates(first: lab.l, second: lab.a, third: lab.b)
 
         case .oklab:
@@ -63,7 +63,7 @@ extension Color.Space {
             return Coordinates(first: oklab.l, second: oklab.a, third: oklab.b)
 
         case .lch:
-            let lch = ISO.`11664`.LCH(color)
+            let lch = ISO.`11664`.`4`.LCH(color)
             return Coordinates(first: lch.l, second: lch.c, hue: lch.c > 0.0015 ? lch.h : nil)
 
         case .oklch:
@@ -100,13 +100,13 @@ extension Color.Space {
             return Color(linearRed: place.first, green: place.second, blue: place.third)
 
         case .lab:
-            return ISO.`11664`.LAB(l: place.first, a: place.second, b: place.third).canonical()
+            return ISO.`11664`.`4`.LAB(l: place.first, a: place.second, b: place.third).canonical()
 
         case .oklab:
             return Bottosson.Oklab(l: place.first, a: place.second, b: place.third).canonical()
 
         case .lch:
-            return ISO.`11664`.LCH(l: place.first, c: place.second, h: hue).canonical()
+            return ISO.`11664`.`4`.LCH(l: place.first, c: place.second, h: hue).canonical()
 
         case .oklch:
             return Bottosson.Oklab.LCH(l: place.first, c: place.second, h: hue).canonical()
