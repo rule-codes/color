@@ -1,7 +1,7 @@
 import Standard_Library_Extensions
 
 extension Color.Space {
-    @frozen public enum Arc: Sendable, Hashable, CaseIterable {
+    @frozen public enum Arc: Hashable, CaseIterable {
 
         case shorter
 
