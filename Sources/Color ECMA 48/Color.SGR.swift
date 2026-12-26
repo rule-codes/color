@@ -3,6 +3,6 @@
 
     extension Color {
 
-        @frozen public enum SGR {}
+        public enum SGR {}
     }
 #endif
